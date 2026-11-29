@@ -59,4 +59,6 @@ typedef struct {
     char summary[ROUND_SUMMARY_LENGTH];
 } RoundLog;
 
+void initializeTypes(Type Types[18], Type *NoneType);
+
 #endif
