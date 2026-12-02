@@ -61,4 +61,6 @@ typedef struct {
 
 void initializeTypes(Type Types[18], Type *NoneType);
 
+void initializeMoves(Move **Moves, int *moveCount, Type Types[18]);
+
 #endif

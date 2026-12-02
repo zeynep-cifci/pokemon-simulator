@@ -47,3 +47,69 @@ void initializeTypes(Type Types[18], Type *NoneType){
 
     fclose(file);
 }
+
+
+void initializeMoves(Move **Moves, int *moveCount, Type Types[18])
+{
+    FILE *file;
+    int i, j;
+    char line[100];
+    char typeName[TYPE_NAME_LENGTH];
+    char categoryName[20];
+    double power;
+
+    file = fopen("moves.txt", "r");
+
+    if (file == NULL)
+    {
+        printf("Error: Could not open moves.txt\n");
+        exit(1);
+    }
+
+    *moveCount = 0;
+
+    while (fgets(line, sizeof(line), file) != NULL)
+    {
+        (*moveCount)++;
+    }
+
+    *Moves = malloc(*moveCount * sizeof(Move));
+
+    if (*Moves == NULL)
+    {
+        printf("Error: Memory allocation failed\n");
+        fclose(file);
+        exit(1);
+    }
+
+    rewind(file);
+
+    for (i = 0; i < *moveCount; i++){
+        fscanf(file, "%49s %19s %19s %lf",
+               (*Moves)[i].name,
+               typeName,
+               categoryName,
+               &power);
+
+        (*Moves)[i].power = (int)power;
+
+        for (j = 0; j < 18; j++){
+            if (strcmp(typeName, Types[j].name) == 0){
+                (*Moves)[i].type = Types[j];
+                break;
+            }
+        }
+
+        if (strcmp(categoryName, "Physical") == 0){
+            (*Moves)[i].category = PHYSICAL;
+            (*Moves)[i].range = 2;
+        }
+        else{
+            (*Moves)[i].category = SPECIAL;
+            (*Moves)[i].range = 4;
+        }
+    }
+
+    fclose(file);
+}
+
