@@ -3,9 +3,6 @@
 #include <string.h>
 #include "game.h"
 
-FILE *file;
-
-
 void initializeTypes(Type Types[18], Type *NoneType){
     FILE *file;
     int i, j;
@@ -49,8 +46,7 @@ void initializeTypes(Type Types[18], Type *NoneType){
 }
 
 
-void initializeMoves(Move **Moves, int *moveCount, Type Types[18])
-{
+void initializeMoves(Move **Moves, int *moveCount, Type Types[18]){
     FILE *file;
     int i, j;
     char line[100];
@@ -60,23 +56,20 @@ void initializeMoves(Move **Moves, int *moveCount, Type Types[18])
 
     file = fopen("moves.txt", "r");
 
-    if (file == NULL)
-    {
+    if (file == NULL){
         printf("Error: Could not open moves.txt\n");
         exit(1);
     }
 
     *moveCount = 0;
 
-    while (fgets(line, sizeof(line), file) != NULL)
-    {
+    while (fgets(line, sizeof(line), file) != NULL){
         (*moveCount)++;
     }
 
     *Moves = malloc(*moveCount * sizeof(Move));
 
-    if (*Moves == NULL)
-    {
+    if (*Moves == NULL){
         printf("Error: Memory allocation failed\n");
         fclose(file);
         exit(1);
@@ -113,3 +106,88 @@ void initializeMoves(Move **Moves, int *moveCount, Type Types[18])
     fclose(file);
 }
 
+void initializePokemons(Pokemon **Pokemons, int *pokemonCount, Type Types[18], Type *NoneType, Move *Moves, int moveCount){
+    FILE *file;
+    int i, j, k;
+    int duplicate;
+    int selectedMoves[4];
+    char line[100];
+    char type1Name[TYPE_NAME_LENGTH];
+    char type2Name[TYPE_NAME_LENGTH];
+
+    file = fopen("pokemon.txt", "r");
+
+    if (file == NULL){
+        printf("Error: Could not open pokemon.txt\n");
+        exit(1);
+    }
+
+    *pokemonCount = 0;
+
+    while (fgets(line, sizeof(line), file) != NULL){
+        (*pokemonCount)++;
+    }
+
+    *Pokemons = malloc(*pokemonCount * sizeof(Pokemon));
+
+    if (*Pokemons == NULL){
+        printf("Error: Memory allocation failed\n");
+        fclose(file);
+        exit(1);
+    }
+
+    rewind(file);
+
+    for (i = 0; i < *pokemonCount; i++){
+        fscanf(file, "%49s %19s %19s %d %d %d %d %d %d",
+               (*Pokemons)[i].name,
+               type1Name,
+               type2Name,
+               &(*Pokemons)[i].maxHP,
+               &(*Pokemons)[i].attack,
+               &(*Pokemons)[i].defense,
+               &(*Pokemons)[i].spAtk,
+               &(*Pokemons)[i].spDef,
+               &(*Pokemons)[i].speed);
+
+        (*Pokemons)[i].currentHP = (*Pokemons)[i].maxHP;
+
+        for (j = 0; j < 18; j++){
+            if (strcmp(type1Name, Types[j].name) == 0)
+            {
+                (*Pokemons)[i].types[0] = Types[j];
+                break;
+            }
+        }
+
+        if (strcmp(type2Name, "-") == 0){
+            (*Pokemons)[i].types[1] = *NoneType;
+        }
+        else{
+            for (j = 0; j < 18; j++){
+                if (strcmp(type2Name, Types[j].name) == 0){
+                    (*Pokemons)[i].types[1] = Types[j];
+                    break;
+                }
+            }
+        }
+
+        for (j = 0; j < 4; j++){
+            do{
+                selectedMoves[j] = rand() % moveCount;
+                duplicate = 0;
+
+                for (k = 0; k < j; k++){
+                    if (selectedMoves[j] == selectedMoves[k]){
+                        duplicate = 1;
+                    }
+                }
+
+            } while (duplicate == 1);
+
+            (*Pokemons)[i].moves[j] = Moves[selectedMoves[j]];
+        }
+    }
+
+    fclose(file);
+}
