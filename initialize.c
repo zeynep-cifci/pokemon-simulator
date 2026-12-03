@@ -45,7 +45,6 @@ void initializeTypes(Type Types[18], Type *NoneType){
     fclose(file);
 }
 
-
 void initializeMoves(Move **Moves, int *moveCount, Type Types[18]){
     FILE *file;
     int i, j;
@@ -190,4 +189,55 @@ void initializePokemons(Pokemon **Pokemons, int *pokemonCount, Type Types[18], T
     }
 
     fclose(file);
+}
+
+void initialize(Type Types[18], Move **Moves, int *moveCount, Pokemon **Pokemons, int *pokemonCount, Player *Player1, Player *Player2){
+    Type NoneType;
+    Player *players[2];
+    int i, j, k;
+    int randomIndex;
+    int duplicate;
+
+    initializeTypes(Types, &NoneType);
+
+    initializeMoves(Moves, moveCount, Types);
+
+    initializePokemons(Pokemons, pokemonCount, Types, &NoneType, *Moves, *moveCount);
+
+    strcpy(Player1->name, "Player 1");
+    strcpy(Player2->name, "Player 2");
+
+    Player1->currentIndex = 1;
+    Player2->currentIndex = 1;
+
+    Player1->position.x = 0;
+    Player1->position.y = 4;
+
+    Player2->position.x = 9;
+    Player2->position.y = 4;
+
+    players[0] = Player1;
+    players[1] = Player2;
+
+    for (i = 0; i < 2; i++){
+        for (j = 0; j < 6; j++){
+            do{
+                randomIndex = rand() % (*pokemonCount);
+                duplicate = 0;
+
+                for (k = 0; k < j; k++){
+                    if (strcmp((*Pokemons)[randomIndex].name, players[i]->Pokemons[k].name) == 0 &&
+                        strcmp((*Pokemons)[randomIndex].types[0].name, players[i]->Pokemons[k].types[0].name) == 0 &&
+                        strcmp((*Pokemons)[randomIndex].types[1].name, players[i]->Pokemons[k].types[1].name) == 0)
+                    {
+                        duplicate = 1;
+                        break;
+                    }
+                }
+
+            } while (duplicate == 1);
+
+            players[i]->Pokemons[j] = (*Pokemons)[randomIndex];
+        }
+    }
 }

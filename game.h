@@ -65,4 +65,6 @@ void initializeMoves(Move **Moves, int *moveCount, Type Types[18]);
 
 void initializePokemons(Pokemon **Pokemons, int *pokemonCount, Type Types[18], Type *NoneType, Move *Moves, int moveCount);
 
+void initialize(Type Types[18], Move **Moves, int *moveCount, Pokemon **Pokemons, int *pokemonCount, Player *Player1, Player *Player2);
+
 #endif
