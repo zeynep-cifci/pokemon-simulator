@@ -38,7 +38,14 @@ void initializeTypes(Type Types[18], Type *NoneType){
 
     for (j = 0; j < 19; j++){
         strcpy(NoneType->effects[j].atkName, "None");
-        strcpy(NoneType->effects[j].defName, "None");
+
+        if (j < 18){
+            strcpy(NoneType->effects[j].defName, Types[j].name);
+        }
+        else{
+            strcpy(NoneType->effects[j].defName, "None");
+        }
+
         NoneType->effects[j].multiplier = 1.0;
     }
 
@@ -118,6 +125,7 @@ void initializePokemons(Pokemon **Pokemons, int *pokemonCount, Type Types[18], T
 
     if (file == NULL){
         printf("Error: Could not open pokemon.txt\n");
+        free(Moves);
         exit(1);
     }
 
@@ -132,6 +140,7 @@ void initializePokemons(Pokemon **Pokemons, int *pokemonCount, Type Types[18], T
     if (*Pokemons == NULL){
         printf("Error: Memory allocation failed\n");
         fclose(file);
+        free(Moves);
         exit(1);
     }
 

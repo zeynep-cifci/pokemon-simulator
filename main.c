@@ -12,10 +12,9 @@ int main(){
 
     initialize(Types, &Moves, &moveCount, &Pokemons, &pokemonCount, &Player1, &Player2);
 
-    game(&Player1, &Player2);
-    
-    free(Moves);
-    free(Pokemons);
+    game(&Player1, &Player2, Moves, Pokemons);
+
+    freeMemory(Moves, Pokemons);
 
     return 0;
 }

@@ -75,6 +75,8 @@ void matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber
 
 void applyDamage(Player *Player1, Player *Player2, int action1, int action2, int moveIndex1, int moveIndex2, RoundLog *log);
 
-void game(Player *Player1, Player *Player2);
+void game(Player *Player1, Player *Player2, Move *Moves, Pokemon *Pokemons);
+
+void freeMemory(Move *Moves, Pokemon *Pokemons);
 
 #endif
