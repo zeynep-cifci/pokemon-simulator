@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "game.h"
+#include <time.h>
 
 void initializeTypes(Type Types[18], Type *NoneType){
     FILE *file;
@@ -203,6 +204,7 @@ void initializePokemons(Pokemon **Pokemons, int *pokemonCount, Type Types[18], T
 void initialize(Type Types[18], Move **Moves, int *moveCount, Pokemon **Pokemons, int *pokemonCount, Player *Player1, Player *Player2){
     Type NoneType;
     Player *players[2];
+    srand(time(NULL));
     int i, j, k;
     int randomIndex;
     int duplicate;

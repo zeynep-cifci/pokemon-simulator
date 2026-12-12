@@ -71,7 +71,7 @@ int calculateDistance(Position p1, Position p2);
 
 void printBoard(Player Player1, Player Player2);
 
-void matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber);
+int matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber);
 
 void applyDamage(Player *Player1, Player *Player2, int action1, int action2, int moveIndex1, int moveIndex2, RoundLog *log);
 

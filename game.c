@@ -54,12 +54,20 @@ void printBoard(Player Player1, Player Player2){
            calculateDistance(Player1.position, Player2.position));
 }
 
-void matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber){
+int clearInputLine(void){
+    int ch;
+
+    while ((ch = getchar()) != '\n' && ch != EOF) {
+    }
+
+    return ch;
+}
+
+int matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber){
     int action1, action2;
     int moveIndex1 = 0, moveIndex2 = 0;
     int switchIndex1 = 0, switchIndex2 = 0;
     int i, nextIndex;
-    int ch;
     Position target1, target2;
     Pokemon *pokemon1, *pokemon2;
 
@@ -76,11 +84,14 @@ void matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber
     while (scanf("%d", &action1) != 1 ||
            action1 < 1 || action1 > 3) {
 
-        while ((ch = getchar()) != '\n' && ch != EOF) {
+        if (clearInputLine() == EOF) {
+            return 0;
         }
 
         printf("Invalid choice. Please enter 1, 2 or 3: ");
     }
+
+    clearInputLine();
 
     printf("\n%s, choose your action:\n", Player2->name); //get player2 action
     printf("1 - Attack\n");
@@ -91,11 +102,14 @@ void matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber
     while (scanf("%d", &action2) != 1 ||
            action2 < 1 || action2 > 3) {
 
-        while ((ch = getchar()) != '\n' && ch != EOF) {
+        if (clearInputLine() == EOF) {
+            return 0;
         }
 
         printf("Invalid choice. Please enter 1, 2 or 3: ");
     }
+
+    clearInputLine();
 
     //get player1 input
     if (action1 == 1) {
@@ -114,11 +128,14 @@ void matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber
         while (scanf("%d", &moveIndex1) != 1 ||
                moveIndex1 < 1 || moveIndex1 > 4) {
 
-            while ((ch = getchar()) != '\n' && ch != EOF) {
+            if (clearInputLine() == EOF) {
+                return 0;
             }
 
             printf("Invalid choice. Please select a move (1-4): ");
         }
+
+        clearInputLine();
     }
     else if (action1 == 2) {
         printf("\nAvailable Pokemon:\n");
@@ -135,11 +152,14 @@ void matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber
                switchIndex1 < 1 || switchIndex1 > 6 ||
                Player1->Pokemons[switchIndex1 - 1].currentHP <= 0) {
 
-            while ((ch = getchar()) != '\n' && ch != EOF) {
+            if (clearInputLine() == EOF) {
+                return 0;
             }
 
             printf("Invalid choice. Please select an available Pokemon: ");
         }
+
+        clearInputLine();
     }
     else if (action1 == 3) {
         printf("Please enter target x and y: ");
@@ -152,11 +172,14 @@ void matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber
                calculateDistance(target1, Player1->position) < 1 ||
                calculateDistance(target1, Player1->position) > 3) {
 
-            while ((ch = getchar()) != '\n' && ch != EOF) {
+            if (clearInputLine() == EOF) {
+                return 0;
             }
 
             printf("Invalid position. Enter target x and y again: ");
         }
+
+        clearInputLine();
     }
 
     //get player2 input
@@ -176,11 +199,14 @@ void matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber
         while (scanf("%d", &moveIndex2) != 1 ||
                moveIndex2 < 1 || moveIndex2 > 4) {
 
-            while ((ch = getchar()) != '\n' && ch != EOF) {
+            if (clearInputLine() == EOF) {
+                return 0;
             }
 
             printf("Invalid choice. Please select a move (1-4): ");
         }
+
+        clearInputLine();
     }
     else if (action2 == 2) {
         printf("\nAvailable Pokemon:\n");
@@ -197,11 +223,14 @@ void matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber
                switchIndex2 < 1 || switchIndex2 > 6 ||
                Player2->Pokemons[switchIndex2 - 1].currentHP <= 0) {
 
-            while ((ch = getchar()) != '\n' && ch != EOF) {
+            if (clearInputLine() == EOF) {
+                return 0;
             }
 
             printf("Invalid choice. Please select an available Pokemon: ");
         }
+
+        clearInputLine();
     }
     else if (action2 == 3) {
         printf("Please enter target x and y: ");
@@ -214,11 +243,14 @@ void matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber
                calculateDistance(target2, Player2->position) < 1 ||
                calculateDistance(target2, Player2->position) > 3) {
 
-            while ((ch = getchar()) != '\n' && ch != EOF) {
+            if (clearInputLine() == EOF) {
+                return 0;
             }
 
             printf("Invalid position. Enter target x and y again: ");
         }
+
+        clearInputLine();
     }
 
     if (action1 == 2) {
@@ -347,6 +379,7 @@ void matchRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber
     }
 
     log->roundNumber = roundNumber; //fill the round log
+    return 1;
 }
 
 void applyDamage(Player *Player1, Player *Player2, int action1, int action2, int moveIndex1, int moveIndex2, RoundLog *log){
@@ -484,7 +517,11 @@ void game(Player *Player1, Player *Player2, Move *Moves, Pokemon *Pokemons){
 
         history = temp;
 
-        matchRound(Player1, Player2, &history[roundNumber - 1], roundNumber);
+        if (matchRound(Player1, Player2, &history[roundNumber - 1], roundNumber) == 0) {
+            printf("\nInput ended. Game stopped.\n");
+            free(history);
+            return;
+        }
 
         alive1 = 0;
         alive2 = 0;
